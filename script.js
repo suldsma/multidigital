@@ -4,7 +4,7 @@
 
 // ── 1. MENÚ RESPONSIVE ──
 const menuToggle = document.querySelector('.menu-toggle');
-const navMenu    = document.querySelector('.nav-menu');
+const navMenu = document.querySelector('.nav-menu');
 
 if (menuToggle && navMenu) {
     const toggleMenu = (open) => {
@@ -12,7 +12,7 @@ if (menuToggle && navMenu) {
         const spans = menuToggle.querySelectorAll('span');
         const isOpen = open !== undefined ? open : navMenu.classList.contains('active');
         spans[0].style.transform = isOpen ? 'rotate(45deg) translateY(8px)' : 'none';
-        spans[1].style.opacity   = isOpen ? '0' : '1';
+        spans[1].style.opacity = isOpen ? '0' : '1';
         spans[2].style.transform = isOpen ? 'rotate(-45deg) translateY(-8px)' : 'none';
     };
     menuToggle.addEventListener('click', () => toggleMenu());
@@ -37,7 +37,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // ── 3. PASOS CLICKEABLES ──
 document.querySelectorAll('.paso').forEach(paso => {
     const btnVerMas = paso.querySelector('.paso-ver-mas');
-    const detalle   = paso.querySelector('.paso-detalle');
+    const detalle = paso.querySelector('.paso-detalle');
 
     if (btnVerMas && detalle) {
         detalle.style.display = 'none';
@@ -51,13 +51,14 @@ document.querySelectorAll('.paso').forEach(paso => {
                 const d = p.querySelector('.paso-detalle');
                 const b = p.querySelector('.paso-ver-mas');
                 if (d) d.style.display = 'none';
-                if (b) b.textContent = 'Ver más ▾';
+                if (b) { b.textContent = 'Ver más ▾'; b.setAttribute('aria-expanded', 'false'); }
             });
 
             if (!estaAbierto) {
                 paso.classList.add('abierto');
                 detalle.style.display = 'block';
                 btnVerMas.textContent = 'Ver menos ▴';
+                btnVerMas.setAttribute('aria-expanded', 'true');
             }
         });
 
@@ -68,26 +69,18 @@ document.querySelectorAll('.paso').forEach(paso => {
 });
 
 // ── 4. BOTONES CONSULTAR → WHATSAPP ──
+const NUMERO_WHATSAPP = '543454172380';
+
 document.querySelectorAll('.btn-consultar').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', e => {
         e.stopPropagation();
-        const producto = btn.dataset.producto || "un producto";
-        const precio   = btn.dataset.precio;
-
-        const texto = precio
-            ? `¡Hola! Me interesa: *${producto}* (${precio}). ¿Me podrían dar más información?`
-            : `¡Hola! Me interesa: *${producto}*. ¿Me podrían dar más información y el precio?`;
-
-        const url = `https://wa.me/543454172380?text=${encodeURIComponent(texto)}`;
-        window.open(url, '_blank');
+        const producto = btn.dataset.producto || 'un producto';
+        const texto = `¡Hola! Me interesa: *${producto}*. ¿Me podrían dar más información y el precio?`;
+        window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
     });
 });
 
 // ── 5. FORMULARIO DE CONTACTO ──
-const WHATSAPP_MODE = true;
-const FORMSPREE_URL = 'https://formspree.io/f/TU_ID_AQUI';
-const NUMERO_WHATSAPP = '543454172380';
-
 const contactForm = document.getElementById('contact-form');
 const formMessage = document.getElementById('form-message');
 
@@ -95,8 +88,8 @@ function mostrarMensaje(texto, tipo) {
     if (!formMessage) return;
     formMessage.textContent = texto;
     const estilos = {
-        exito:    { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
-        error:    { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' },
+        exito: { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
+        error: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' },
         cargando: { bg: '#fff3cd', color: '#856404', border: '#ffc107' }
     };
     const e = estilos[tipo] || estilos.error;
@@ -111,37 +104,17 @@ function mostrarMensaje(texto, tipo) {
 if (contactForm) {
     contactForm.addEventListener('submit', e => {
         e.preventDefault();
-        const nombre  = document.getElementById('nombre').value.trim();
-        const email   = document.getElementById('email').value.trim();
+        const nombre = document.getElementById('nombre').value.trim();
+        const email = document.getElementById('email').value.trim();
         const mensaje = document.getElementById('mensaje').value.trim();
 
         if (!nombre || !email || !mensaje) { mostrarMensaje('Por favor completá todos los campos.', 'error'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostrarMensaje('Ingresá un email válido.', 'error'); return; }
 
-        if (WHATSAPP_MODE) {
-            const texto = `¡Hola! Soy ${nombre} (${email}).\n\n${mensaje}`;
-            const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
-            mostrarMensaje('Abriendo WhatsApp... 💜', 'exito');
-            window.open(url, '_blank');
-            contactForm.reset();
-            return;
-        }
-
-        const btnEnviar = contactForm.querySelector('button[type="submit"]');
-        btnEnviar.disabled = true;
-        const textoOriginal = btnEnviar.textContent;
-        btnEnviar.textContent = 'Enviando...';
-        mostrarMensaje('Enviando mensaje...', 'cargando');
-
-        fetch(FORMSPREE_URL, {
-            method: 'POST',
-            body: new FormData(contactForm),
-            headers: { 'Accept': 'application/json' }
-        })
-        .then(r => r.ok ? r.json() : r.json().then(data => Promise.reject(data)))
-        .then(() => { mostrarMensaje('✅ ¡Mensaje enviado! Te respondemos pronto 💜', 'exito'); contactForm.reset(); })
-        .catch(() => { mostrarMensaje('❌ Error al enviar. Escribinos por WhatsApp.', 'error'); })
-        .finally(() => { btnEnviar.disabled = false; btnEnviar.textContent = textoOriginal; });
+        const texto = `¡Hola! Soy ${nombre} (${email}).\n\n${mensaje}`;
+        mostrarMensaje('Abriendo WhatsApp... 💜', 'exito');
+        window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
+        contactForm.reset();
     });
 }
 
@@ -154,7 +127,7 @@ const appearanceObserver = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.producto-card, .paso, .testimonio-card').forEach((el, i) => {
+document.querySelectorAll('.producto-card, .paso').forEach((el, i) => {
     el.classList.add('fade-up');
     el.style.transitionDelay = `${(i % 3) * 0.12}s`;
     appearanceObserver.observe(el);
@@ -162,13 +135,13 @@ document.querySelectorAll('.producto-card, .paso, .testimonio-card').forEach((el
 
 document.querySelectorAll('.producto-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
-        const rect  = card.getBoundingClientRect();
-        const x     = e.clientX - rect.left;
-        const y     = e.clientY - rect.top;
-        const cx    = rect.width  / 2;
-        const cy    = rect.height / 2;
-        const rotX  = ((y - cy) / cy) * -8;
-        const rotY  = ((x - cx) / cx) *  8;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rotX = ((y - cy) / cy) * -8;
+        const rotY = ((x - cx) / cx) * 8;
         card.style.transform = `translateY(-14px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
         card.style.transition = 'transform 0.1s ease';
     });
@@ -180,24 +153,6 @@ document.querySelectorAll('.producto-card').forEach(card => {
 
     card.addEventListener('mouseenter', () => {
         card.style.boxShadow = '0 20px 50px rgba(107,15,122,0.28)';
-    });
-});
-
-document.querySelectorAll('.testimonio-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x    = e.clientX - rect.left;
-        const y    = e.clientY - rect.top;
-        const cx   = rect.width  / 2;
-        const cy   = rect.height / 2;
-        const rotX = ((y - cy) / cy) * -5;
-        const rotY = ((x - cx) / cx) *  5;
-        card.style.transform = `translateY(-8px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-        card.style.transition = 'transform 0.1s ease';
-    });
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-        card.style.transition = 'transform 0.5s ease';
     });
 });
 
