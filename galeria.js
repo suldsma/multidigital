@@ -1,17 +1,28 @@
 // ==========================================
 // GALERÍA DE TRABAJOS
 // Para sumar una foto: guardala en la carpeta "trabajos"
-// y agregá una línea como esta a la lista:
-// { foto: 'trabajos/topper-1.jpg', categoria: 'Toppers', titulo: 'Topper de unicornio' },
+// y agregá su nombre en la lista que corresponda
 // ==========================================
+const grupo = (categoria, titulo, archivos) =>
+    archivos.map(f => ({ foto: 'trabajos/' + f, categoria, titulo }));
+
 const TRABAJOS = [
-    { foto: 'image/imagen2.jpg', categoria: 'Stickers', titulo: 'Stickers personalizados' },
-    { foto: 'image/imagen3.jpg', categoria: 'Toppers', titulo: 'Topper para torta' },
-    { foto: 'image/imagen10.jpg', categoria: 'Banderines', titulo: 'Banderines decorativos' },
-    { foto: 'image/imagen4.jpg', categoria: 'Candy Bar', titulo: 'Etiquetas para candy bar' },
-    { foto: 'image/imagen7.jpg', categoria: 'Agendas', titulo: 'Agenda personalizada' },
-    { foto: 'image/imagen9.jpg', categoria: 'Escolar', titulo: 'Material escolar' },
-    { foto: 'trabajos/Agendas-1.jpg', categoria: 'Agendas', titulo: 'Agendas' },
+    ...grupo('Agendas', 'Agenda personalizada', [
+        'Agendas-1.jpg', 'Agenda-2.jpg', 'Agenda-3.jpg', 'Agenda-4.jpg', 'Agenda-5.jpg',
+        'Agenda-6.jpg', 'Agenda-7.jpg', 'Agenda-8.jpg', 'Agenda-9.jpg', 'Agenda10.jpg',
+        'Agenda-11.jpg', 'Agenda-12.jpg', 'Agenda13.jpg', 'Agenda-14.jpg'
+    ]),
+    ...grupo('Stickers', 'Stickers personalizados', [
+        'Stikers-1.jpg', 'Stikers-3.jpeg', 'Stiker-4.jpg', 'Stiker-5.jpg'
+    ]),
+    ...grupo('Tarjetas', 'Tarjetas personalizadas', [
+        'Tarjeta-1.jpg', 'Tarjeta-2.jpg', 'Tarjetas-3.jpg', 'Tarjetas-4.jpg', 'Stikers-2.jpg'
+    ]),
+    ...grupo('Escolar', 'Material escolar', [
+        'Escolres-3.jpg', 'Escolares-4.jpg', 'Escolares-5.jpg', 'Escolares-6.jpg'
+    ]),
+    ...grupo('Candy Bar', 'Candy bar', ['CandyBar-1.jpg', 'CandyBar-2.jpg']),
+    ...grupo('Banderines', 'Banderines', ['Banderin-2.jpg']),
 ];
 
 (() => {
