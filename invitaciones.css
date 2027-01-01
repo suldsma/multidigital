@@ -1,3 +1,4 @@
+/* ===== Sección "Invitaciones web" ===== */
 .invi {
     display: flex;
     flex-wrap: wrap;
@@ -49,65 +50,54 @@
     margin-bottom: 26px;
 }
 
+/* Marco del celular con el video de demostración */
 .invi-cel {
     width: 270px;
-    min-height: 480px;
+    aspect-ratio: 9 / 18;
+    flex-shrink: 0;
     border: 10px solid #111;
     border-radius: 38px;
-    padding: 30px 12px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    font-family: Georgia, serif;
-    background-color: white;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='%23c5a213'%3E%3Cpath id='a' d='M20 4l5 9h10l-5 9 5 9H25l-5 9-5-9H5l5-9-5-9h10z'/%3E%3Cpath d='M66 52l3 5h6l-3 5 3 5h-6l-3 5-3-5h-6l3-5-3-5h6z'/%3E%3C/svg%3E");
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
-.xv-tarjeta {
+.invi-cel video {
+    display: block;
     width: 100%;
-    background: white;
-    border-radius: 16px;
-    padding: 24px 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    color: #a27d08;
-}
-
-.xv-tarjeta strong {
-    display: block;
-    font-size: 1.7em;
-}
-
-.xv-tarjeta em {
-    display: block;
-    font: 2.8em 'Dancing Script', cursive;
-}
-
-.xv-tarjeta p {
-    color: #555;
-    font-size: 0.85em;
-    margin: 8px 0 18px;
-}
-
-.xv-cuenta {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-}
-
-.xv-cuenta span {
-    width: 48px;
-    padding: 10px 0;
-    border-radius: 10px;
-    font-size: 0.65em;
-    color: white;
-    background: linear-gradient(45deg, #a27d08, #d4af37);
-}
-
-.xv-cuenta b {
-    display: block;
-    font-size: 1.8em;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
 }
 
 .nav-menu a.nav-nuevo {
     color: var(--rosa);
+}
+
+/* ===== Foto del hero: que se vea completa, sin recortes ===== */
+.hero-img-wrap {
+    height: auto !important;
+    aspect-ratio: auto !important;
+}
+
+.hero-img-wrap img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 9;
+    object-fit: contain !important;
+}
+
+/* Celular: el marco del teléfono un poco más chico */
+@media (max-width: 480px) {
+    .invi {
+        gap: 40px;
+        padding: 60px 6%;
+    }
+
+    .invi-cel {
+        width: 240px;
+    }
 }
