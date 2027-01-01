@@ -1,26 +1,28 @@
 // ==========================================
 // GALERÍA DE TRABAJOS
-// Para sumar una foto: guardala en la carpeta "trabajos"
-// y agregá su nombre en la lista que corresponda
 // ==========================================
 const grupo = (categoria, titulo, archivos) =>
     archivos.map(f => ({ foto: 'trabajos/' + f, categoria, titulo }));
 
 const TRABAJOS = [
     ...grupo('Agendas', 'Agenda personalizada', [
-        'Agendas-1.jpg', 'Agenda-2.jpg', 'Agenda-3.jpg', 'Agenda-4.jpg', 'Agenda-5.jpg',
+        'Agenda-1.jpg', 'Agenda-2.jpg', 'Agenda-3.jpg', 'Agenda-4.jpg', 'Agenda-5.jpg',
         'Agenda-6.jpg', 'Agenda-7.jpg', 'Agenda-8.jpg', 'Agenda-9.jpg', 'Agenda10.jpg',
-        'Agenda-11.jpg', 'Agenda-12.jpg', 'Agenda13.jpg', 'Agenda-14.jpg'
+        'Agenda-11.jpg', 'Agenda-12.jpg', 'Agenda13.jpg', 'Agenda-14.jpg',
+        'Agenda-15.jpg', 'Agenda-16.jpg', 'Agenda-17.jpg'
     ]),
     ...grupo('Stickers', 'Stickers personalizados', [
-        'Stikers-1.jpg', 'Stikers-3.jpeg', 'Stiker-4.jpg', 'Stiker-5.jpg'
+        'Stikers-1.jpg', 'Stikers-3.jpeg', 'Stikers-4.jpg', 'Stikers-5.jpg'
     ]),
     ...grupo('Tarjetas', 'Tarjetas personalizadas', [
-        'Tarjeta-1.jpg', 'Tarjeta-2.jpg', 'Tarjetas-3.jpg', 'Tarjetas-4.jpg', 'Stikers-2.jpg'
+        'Tarjeta-1.jpg', 'Tarjeta-2.jpg', 'Tarjeta-3.jpg', 'Tarjeta-4.jpg',
+        'Tarjeta-5.jpg', 'Tarjeta-6.jpg', 'Tarjeta-7.jpg', 'Stikers-2.jpg'
     ]),
     ...grupo('Escolar', 'Material escolar', [
-        'Escolres-3.jpg', 'Escolares-4.jpg', 'Escolares-5.jpg', 'Escolares-6.jpg'
+        'Escolres-3.jpg', 'Escolares-4.jpg', 'Escolares-5.jpg', 'Escolares-6.jpg',
+        'Escolares-7.jpg', 'Escolares-8.jpg'
     ]),
+    ...grupo('Toppers', 'Toppers para torta', ['Topper-1.jpg']),
     ...grupo('Candy Bar', 'Candy bar', ['CandyBar-1.jpg', 'CandyBar-2.jpg']),
     ...grupo('Banderines', 'Banderines', ['Banderin-2.jpg']),
 ];
